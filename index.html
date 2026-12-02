@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎈 ¡Te invito a mi cumpleaños! 🎈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fredoka:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --paper-cream: #f8f1de;
+        --paper-warm: #efe4c6;
+        --lilac-90s: #b6add8;
+        --orange-90s: #e85d1a;
+        --yellow-90s: #ffd43b;
+        --ink-dark: #33261d;
+        --ink-pen: #1b4b9c;
+        --green-wa: #25d366;
+        --green-wa-dark: #1da851;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 14px 36px;
+        background-color: #e6dcc4;
+        background-image:
+          radial-gradient(#d1c29f 1.1px, transparent 1.1px),
+          radial-gradient(#ddd0b3 1.1px, #e6dcc4 1.1px);
+        background-size: 28px 28px;
+        background-position: 0 0, 14px 14px;
+        font-family: 'Patrick Hand', cursive, sans-serif;
+        color: var(--ink-dark);
+        overflow-x: hidden;
+      }
+
+      /* Canvas fijo de chaya y serpentinas */
+      #chaya-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 50;
+      }
+
+      /* Textura fibrosa de cartulina mate */
+      .paper-surface {
+        position: relative;
+        background-color: var(--paper-cream);
+        background-image:
+          radial-gradient(rgba(185, 162, 118, 0.16) 1px, transparent 0),
+          linear-gradient(180deg, #fcf8ec 0%, #f5ebd2 100%);
+        background-size: 16px 16px, 100% 100%;
+      }
+
+      .paper-surface::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.34;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)' opacity='0.55'/%3E%3C/svg%3E");
+        border-radius: inherit;
+        z-index: 4;
+      }
+
+      /* ================= PANTALLA 1: SOBRE ================= */
+      #screen-envelope {
+        width: 100%;
+        max-width: 415px;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.35s ease, opacity 0.45s ease;
+        z-index: 10;
+        filter: drop-shadow(0 16px 24px rgba(51, 38, 29, 0.25));
+      }
+
+      #screen-envelope:hover {
+        transform: translateY(-5px) rotate(-0.8deg);
+      }
+
+      #screen-envelope.opening {
+        transform: scale(1.06) translateY(-18px);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .envelope-box {
+        border-radius: 20px;
+        border: 3px solid #c7b595;
+        padding: 22px 16px 26px;
+        text-align: center;
+        overflow: hidden;
+        box-shadow: inset 0 0 32px rgba(188, 166, 122, 0.38);
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 82px;
+        background: linear-gradient(180deg, #ede0be 0%, #e1cf9f 100%);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        border-bottom: 2px dashed #bfa97e;
+        box-shadow: 0 4px 8px rgba(51, 38, 29, 0.12);
+        z-index: 1;
+      }
+
+      .envelope-content {
+        position: relative;
+        z-index: 3;
+        padding-top: 42px;
+      }
+
+      .envelope-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.78rem;
+        line-height: 1.15;
+        color: #3a2b4f;
+        text-shadow: 2px 2px 0 #ffd43b;
+        margin: 4px 0 6px;
+      }
+
+      .tap-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        background: var(--yellow-90s);
+        color: var(--ink-dark);
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.12rem;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 2.5px solid var(--ink-dark);
+        box-shadow: 0 4px 0 var(--ink-dark);
+        animation: pulseBounce 1.5s infinite ease-in-out;
+      }
+
+      @keyframes pulseBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ================= PANTALLA 2: TARJETA TROQUELADA ================= */
+    #screen-card {
+      display: none;
+      width: 100%;
+      max-width: 445px;
+      z-index: 10;
+      filter: drop-shadow(0 18px 26px rgba(51, 38, 29, 0.28));
+      animation: cardPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #screen-card.visible {
+      display: block;
+    }
+
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.92) rotate(1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Cabecera troquelada ondulada */
+    .diecut-top-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: -2px;
+    }
+
+    .card-body-wrapper {
+      border-left: 2.5px solid #c5b496;
+      border-right: 2.5px solid #c5b496;
+      border-bottom: 2.5px solid #c5b496;
+      border-radius: 0 0 22px 22px;
+      overflow: hidden;
+      box-shadow: inset 0 -18px 28px rgba(188, 166, 122, 0.3);
+    }
+
+    /* Cuerpo interior estilo reverso impreso */
+    .card-inside {
+      position: relative;
+      z-index: 3;
+      padding: 18px 22px 24px;
+    }
+
+    .invite-headline {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.48rem;
+      color: #d9480f;
+      margin-bottom: 14px;
+      text-shadow: 1.5px 1.5px 0 #ffe066;
+    }
+
+    .ruled-field {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1.8px solid #5c5043;
+      padding: 6px 2px 4px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      color: #3d352e;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .guest-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.38rem;
+      color: var(--ink-pen);
+      outline: none;
+      padding: 0 4px;
+    }
+
+    .guest-input::placeholder {
+      color: #93897a;
+      font-style: italic;
+    }
+
+    .field-value {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      color: var(--ink-dark);
+      line-height: 1.25;
+    }
+
+    .age-callout {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: rgba(255, 212, 59, 0.32);
+      border: 2px dashed #e85d1a;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #2c241e;
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 390px) {
+      .two-col-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .map-mini-link {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.95rem;
+      color: #c94a12;
+      text-decoration: underline;
+    }
+
+    .cocavi-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(182, 173, 216, 0.25);
+      border-left: 4px solid var(--lilac-90s);
+      border-radius: 8px 14px 14px 8px;
+      font-size: 1.22rem;
+      line-height: 1.35;
+    }
+
+    .cocavi-box p + p {
+      margin-top: 6px;
+    }
+
+    .no-faltes {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.58rem;
+      color: #e85d1a;
+      letter-spacing: 1px;
+      margin: 14px 0 10px;
+      text-shadow: 1.5px 1.5px 0 #ffd43b;
+      transform: rotate(-1.5deg);
+    }
+
+    .rsvp-section {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1.8px dashed #8c8070;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .rsvp-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-text {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #3d352e;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .btn-rsvp {
+      width: 100%;
+      max-width: 310px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #2ee572 0%, #20bd5a 100%);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 3px solid var(--ink-dark);
+      box-shadow: 0 5px 0 var(--ink-dark);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-rsvp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--ink-dark);
+    }
+
+    .btn-rsvp:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink-dark);
+    }
+
+    .rsvp-feedback {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: #1b6b38;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    .card-footer-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: #efe5c8;
+      border: 1.5px solid #9e917b;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      color: #4a4035;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e5d6b0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEFINICIONES SVG COMPARTIDAS: DEGRADADOS 3D Y FILTROS DE TEXTURA DE DIBUJO -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Filtro de trazo orgánico hecho a mano (tinta sobre papel) -->
+      <filter id="sketchy-ink" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <!-- Filtro de grano de lápiz de color / acuarela sobre cartulina -->
+      <filter id="colored-pencil-tex" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" seed="12" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="
+          0.35 0 0 0 0.62
+          0 0.35 0 0 0.60
+          0 0 0.35 0 0.56
+          0 0 0 1 0" result="softGrain"/>
+        <feComposite in="SourceGraphic" in2="softGrain" operator="arithmetic" k1="0.88" k2="0.22" k3="0" k4="0" result="textured"/>
+        <feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#33261d" flood-opacity="0.22"/>
+      </filter>
+
+      <!-- Degradados volumétricos de personajes -->
+      <radialGradient id="bear-fur-3d" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#eab875"/>
+        <stop offset="55%" stop-color="#c6823a"/>
+        <stop offset="100%" stop-color="#8c5019"/>
+      </radialGradient>
+
+      <radialGradient id="bear-muzzle-3d" cx="40%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#fff0d4"/>
+        <stop offset="65%" stop-color="#efd09e"/>
+        <stop offset="100%" stop-color="#cfa468"/>
+      </radialGradient>
+
+      <radialGradient id="bunny-fur-3d" cx="36%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="62%" stop-color="#f3ede0"/>
+        <stop offset="100%" stop-color="#cfc4b0"/>
+      </radialGradient>
+
+      <radialGradient id="giraffe-body-3d" cx="35%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff08a"/>
+        <stop offset="55%" stop-color="#fcc419"/>
+        <stop offset="100%" stop-color="#d48406"/>
+      </radialGradient>
+
+      <radialGradient id="elephant-skin-3d" cx="36%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#d5c4ff"/>
+        <stop offset="55%" stop-color="#9775fa"/>
+        <stop offset="100%" stop-color="#5b38ba"/>
+      </radialGradient>
+
+      <radialGradient id="elephant-ear-inner" cx="45%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#f3d9fa"/>
+        <stop offset="100%" stop-color="#c09be8"/>
+      </radialGradient>
+
+      <!-- Degradados 3D para globos -->
+      <radialGradient id="balloon-red-3d" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#ff8787"/>
+        <stop offset="40%" stop-color="#e03131"/>
+        <stop offset="100%" stop-color="#8a1111"/>
+      </radialGradient>
+
+      <radialGradient id="balloon-yellow-3d" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#fff9db"/>
+        <stop offset="45%" stop-color="#ffd43b"/>
+        <stop offset="100%" stop-color="#d9820b"/>
+      </radialGradient>
+
+      <radialGradient id="balloon-green-3d" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#8ce99a"/>
+        <stop offset="45%" stop-color="#2b8a3e"/>
+        <stop offset="100%" stop-color="#14471e"/>
+      </radialGradient>
+
+      <radialGradient id="balloon-purple-3d" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#e5dbff"/>
+        <stop offset="45%" stop-color="#845ef7"/>
+        <stop offset="100%" stop-color="#48299e"/>
+      </radialGradient>
+
+      <linearGradient id="hat-blue-3d" x1="0%" y1="0%" x2="100%" y2="85%">
+        <stop offset="0%" stop-color="#74c0fc"/>
+        <stop offset="55%" stop-color="#339af0"/>
+        <stop offset="100%" stop-color="#1864ab"/>
+      </linearGradient>
+
+      <linearGradient id="hat-orange-3d" x1="0%" y1="0%" x2="100%" y2="85%">
+        <stop offset="0%" stop-color="#ffa94d"/>
+        <stop offset="55%" stop-color="#e85d1a"/>
+        <stop offset="100%" stop-color="#9c3406"/>
+      </linearGradient>
+
+      <linearGradient id="hat-yellow-3d" x1="0%" y1="0%" x2="100%" y2="85%">
+        <stop offset="0%" stop-color="#fff3bf"/>
+        <stop offset="55%" stop-color="#ffd43b"/>
+        <stop offset="100%" stop-color="#d48206"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <canvas id="chaya-canvas"></canvas>
+
+  <!-- ================= PANTALLA 1: SOBRE CON ILUSTRACIÓN CON RELIEVE ================= -->
+  <main id="screen-envelope" role="button" tabindex="0" aria-label="Abrir invitación de cumpleaños">
+    <div class="envelope-box paper-surface">
+      <div class="envelope-flap"></div>
+      <div class="envelope-content">
+        <h1 class="envelope-title" id="envelope-greeting">¡Tienes una invitación!</h1>
+
+        <!-- Ilustración con volumen, sombreado y textura de lápiz de color -->
+        <svg viewBox="0 0 280 190" width="255" height="173" aria-hidden="true">
+          <g filter="url(#colored-pencil-tex)">
+            <!-- Confeti y serpentinas dibujadas -->
+            <g filter="url(#sketchy-ink)">
+              <polygon points="28,32 40,25 36,40" fill="#e85d1a" stroke="#33261d" stroke-width="1.2"/>
+              <polygon points="238,26 252,33 240,42" fill="#339af0" stroke="#33261d" stroke-width="1.2"/>
+              <circle cx="52" cy="74" r="4.5" fill="#ffd43b" stroke="#33261d" stroke-width="1.2"/>
+              <circle cx="228" cy="78" r="4.5" fill="#ae3ec9" stroke="#33261d" stroke-width="1.2"/>
+              <path d="M22 104 Q34 94 26 84 Q18 74 32 66" fill="none" stroke="#2b8a3e" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M254 106 Q242 96 252 86 Q262 76 248 66" fill="none" stroke="#e85d1a" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Globo rojo 3D -->
+            <g filter="url(#sketchy-ink)">
+              <path d="M54 78 Q58 102 72 122" fill="none" stroke="#33261d" stroke-width="1.8"/>
+              <polygon points="54,76 50,82 58,82" fill="#c92a2a" stroke="#33261d" stroke-width="1.5"/>
+              <ellipse cx="54" cy="52" rx="20" ry="25" fill="url(#balloon-red-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="46" cy="42" rx="4.5" ry="8" transform="rotate(-18 46 42)" fill="#ffffff" opacity="0.65"/>
+            </g>
+
+            <!-- Globo amarillo 3D -->
+            <g filter="url(#sketchy-ink)">
+              <path d="M224 75 Q218 100 202 120" fill="none" stroke="#33261d" stroke-width="1.8"/>
+              <polygon points="224,73 220,79 228,79" fill="#e67700" stroke="#33261d" stroke-width="1.5"/>
+              <ellipse cx="224" cy="50" rx="19" ry="24" fill="url(#balloon-yellow-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="216" cy="41" rx="4" ry="7" transform="rotate(-18 216 41)" fill="#ffffff" opacity="0.72"/>
+            </g>
+
+            <!-- Sombra en el suelo bajo los personajes -->
+            <ellipse cx="140" cy="172" rx="84" ry="9" fill="#b8a582" opacity="0.55"/>
+
+            <!-- OSITO CON VOLUMEN Y TEXTURA DE PELUCHE -->
+            <g transform="translate(60, 38)">
+              <g filter="url(#sketchy-ink)">
+                <!-- Orejas con profundidad -->
+                <circle cx="24" cy="38" r="13" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.3"/>
+                <circle cx="24" cy="38" r="6.5" fill="url(#bear-muzzle-3d)"/>
+                <circle cx="72" cy="38" r="13" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.3"/>
+                <circle cx="72" cy="38" r="6.5" fill="url(#bear-muzzle-3d)"/>
+
+                <!-- Gorrito 3D -->
+                <polygon points="48,2 30,32 66,32" fill="url(#hat-orange-3d)" stroke="#33261d" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="48" cy="2" r="5.5" fill="url(#balloon-yellow-3d)" stroke="#33261d" stroke-width="1.8"/>
+                <circle cx="44" cy="18" r="2.7" fill="#ffd43b"/>
+                <circle cx="54" cy="24" r="2.7" fill="#74c0fc"/>
+                <circle cx="41" cy="26" r="2.2" fill="#b2f2bb"/>
+
+                <!-- Cuerpo y patitas sombreadas -->
+                <ellipse cx="48" cy="102" rx="27" ry="26" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.3"/>
+                <ellipse cx="48" cy="103" rx="15" ry="16" fill="url(#bear-muzzle-3d)"/>
+                <!-- Patas inferiores 3D -->
+                <ellipse cx="30" cy="123" rx="11" ry="8" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.1"/>
+                <ellipse cx="30" cy="123" rx="6" ry="4" fill="url(#bear-muzzle-3d)"/>
+                <ellipse cx="66" cy="123" rx="11" ry="8" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.1"/>
+                <ellipse cx="66" cy="123" rx="6" ry="4" fill="url(#bear-muzzle-3d)"/>
+                <!-- Brazos -->
+                <ellipse cx="20" cy="92" rx="9.5" ry="14" transform="rotate(-26 20 92)" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+                <ellipse cx="76" cy="92" rx="9.5" ry="14" transform="rotate(26 76 92)" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+
+                <!-- Cabeza con mejillas peluditas -->
+                <path d="M20 56 C18 42, 32 30, 48 30 C64 30, 78 42, 76 56 C78 60, 74 63, 76 66 C71 75, 60 80, 48 80 C36 80, 25 75, 20 66 C22 63, 18 60, 20 56 Z" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.3"/>
+                <!-- Trazos de pelaje dibujado -->
+                <path d="M44 33 L46 37 M50 33 L49 37 M24 58 L27 59 M72 58 L69 59" stroke="#6e3d10" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- Hocico con relieve -->
+                <ellipse cx="48" cy="63" rx="14" ry="11" fill="url(#bear-muzzle-3d)" stroke="#33261d" stroke-width="1.9"/>
+                <ellipse cx="48" cy="58" rx="5" ry="3.5" fill="#33261d"/>
+                <ellipse cx="46.5" cy="57" rx="1.6" ry="1" fill="#ffffff" opacity="0.7"/>
+                <path d="M48 61.5 L48 67 M41 66.5 Q48 72 55 66.5" fill="none" stroke="#33261d" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Ojos nítidos con brillo -->
+              <circle cx="37" cy="50" r="3.4" fill="#2b1e16"/>
+              <circle cx="36" cy="49" r="1.2" fill="#ffffff"/>
+              <circle cx="59" cy="50" r="3.4" fill="#2b1e16"/>
+              <circle cx="58" cy="49" r="1.2" fill="#ffffff"/>
+              <ellipse cx="29" cy="58" rx="5" ry="3" fill="#ff6b6b" opacity="0.55"/>
+              <ellipse cx="67" cy="58" rx="5" ry="3" fill="#ff6b6b" opacity="0.55"/>
+            </g>
+
+            <!-- CONEJITO CON VOLUMEN Y TEXTURA -->
+            <g transform="translate(152, 52)">
+              <g filter="url(#sketchy-ink)">
+                <ellipse cx="24" cy="18" rx="6.5" ry="20" transform="rotate(-10 24 18)" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+                <ellipse cx="24" cy="19" rx="3.2" ry="13" transform="rotate(-10 24 19)" fill="#ffc9c9"/>
+                <ellipse cx="42" cy="18" rx="6.5" ry="20" transform="rotate(12 42 18)" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+                <ellipse cx="42" cy="19" rx="3.2" ry="13" transform="rotate(12 42 19)" fill="#ffc9c9"/>
+
+                <ellipse cx="33" cy="86" rx="19" ry="22" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+                <ellipse cx="22" cy="105" rx="9" ry="6" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2"/>
+                <ellipse cx="44" cy="105" rx="9" ry="6" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2"/>
+
+                <circle cx="33" cy="47" r="21" fill="url(#bunny-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+                <!-- Pelaje suave -->
+                <path d="M16 49 L19 50 M50 49 L47 50 M31 28 L33 32" stroke="#9e9280" stroke-width="1.4" stroke-linecap="round"/>
+
+                <!-- Moño 3D -->
+                <polygon points="33,68 21,62 21,74" fill="url(#hat-blue-3d)" stroke="#33261d" stroke-width="1.8"/>
+                <polygon points="33,68 45,62 45,74" fill="url(#hat-blue-3d)" stroke="#33261d" stroke-width="1.8"/>
+                <circle cx="33" cy="68" r="3.5" fill="#74c0fc" stroke="#33261d" stroke-width="1.6"/>
+              </g>
+
+              <circle cx="25" cy="44" r="3" fill="#2b1e16"/>
+              <circle cx="24" cy="43" r="1.1" fill="#ffffff"/>
+              <circle cx="41" cy="44" r="3" fill="#2b1e16"/>
+              <circle cx="40" cy="43" r="1.1" fill="#ffffff"/>
+              <ellipse cx="33" cy="49" rx="3.5" ry="2.6" fill="#ff6b6b" stroke="#33261d" stroke-width="1.2"/>
+              <path d="M28 54 Q33 58 38 54" fill="none" stroke="#33261d" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="20" cy="51" rx="4" ry="2.4" fill="#ff8787" opacity="0.5"/>
+              <ellipse cx="46" cy="51" rx="4" ry="2.4" fill="#ff8787" opacity="0.5"/>
+            </g>
+          </g>
+        </svg>
+
+        <div>
+          <span class="tap-pill">✉️ Toca para abrir</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PANTALLA 2: TARJETA TROQUELADA CON PERSONAJES 3D TEXTURIZADOS ================= -->
+  <section id="screen-card" aria-label="Invitación de cumpleaños">
+    <!-- Cabecera troquelada ondulada con amplio espacio para el título -->
+    <svg class="diecut-top-svg" viewBox="0 0 445 276" aria-label="¡Feliz Cumpleaños! Osito, jirafa y elefante con globos">
+      <defs>
+        <!-- Silueta troquelada ondulada con altura generosa para que el texto nunca se corte -->
+        <path id="diecut-shape" d="
+          M 2.5,58
+          Q 2.5,14 48,14
+          Q 82,14 98,28
+          Q 122,8 158,10
+          Q 186,10 202,24
+          Q 224,4 256,6
+          Q 286,8 300,26
+          Q 328,10 364,12
+          Q 394,14 408,28
+          Q 442,24 442.5,64
+          L 442.5,275
+          L 2.5,275
+          Z
+        "/>
+        <clipPath id="diecut-clip">
+          <use href="#diecut-shape"/>
+        </clipPath>
+      </defs>
+
+      <!-- Fondo base de cartulina dentro del troquelado -->
+      <use href="#diecut-shape" fill="#faf3e0"/>
+
+      <g clip-path="url(#diecut-clip)">
+        <!-- Banda lila superior amplia -->
+        <rect x="0" y="0" width="445" height="86" fill="#b6add8"/>
+        <!-- Franja naranja característica -->
+        <rect x="0" y="84" width="445" height="9" fill="#e85d1a"/>
+
+        <!-- Título retro 90s centrado y con margen seguro en los bordes -->
+        <g filter="url(#sketchy-ink)">
+          <text x="223.5" y="67" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="0.8" fill="#33261d">¡FELIZ CUMPLEAÑOS!</text>
+          <text x="222" y="65.5" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="0.8" fill="#e85d1a">¡FELIZ CUMPLEAÑOS!</text>
+          <text x="220.5" y="64" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="0.8" fill="#ffd43b" stroke="#33261d" stroke-width="1.5">¡FELIZ CUMPLEAÑOS!</text>
+        </g>
+
+        <!-- Escena ilustrada desplazada hacia abajo para respetar el margen del título -->
+        <g transform="translate(0, 18)" filter="url(#colored-pencil-tex)">
+          <!-- Confeti y serpentinas -->
+          <g filter="url(#sketchy-ink)">
+            <polygon points="22,92 34,86 30,99" fill="#ae3ec9" stroke="#33261d" stroke-width="1.2"/>
+            <polygon points="154,86 165,93 155,101" fill="#2b8a3e" stroke="#33261d" stroke-width="1.2"/>
+            <polygon points="286,84 298,91 288,99" fill="#e85d1a" stroke="#33261d" stroke-width="1.2"/>
+            <polygon points="414,96 425,89 421,103" fill="#339af0" stroke="#33261d" stroke-width="1.2"/>
+            <circle cx="116" cy="100" r="4.2" fill="#ffd43b" stroke="#33261d" stroke-width="1.2"/>
+            <circle cx="332" cy="104" r="4.2" fill="#fa5252" stroke="#33261d" stroke-width="1.2"/>
+
+            <path d="M16 184 Q30 172 20 160 Q10 148 26 138" fill="none" stroke="#e85d1a" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M144 166 Q156 156 146 146 Q136 136 150 126" fill="none" stroke="#2b8a3e" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M278 178 Q292 166 282 154 Q272 142 288 132" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M422 186 Q410 174 421 162 Q431 150 416 140" fill="none" stroke="#2b8a3e" stroke-width="3.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Globos 3D traseros -->
+          <g filter="url(#sketchy-ink)">
+            <path d="M36 138 Q42 166 56 194" fill="none" stroke="#33261d" stroke-width="1.6"/>
+            <ellipse cx="36" cy="114" rx="19" ry="24" fill="url(#balloon-green-3d)" stroke="#33261d" stroke-width="2.1"/>
+            <ellipse cx="29" cy="104" rx="4" ry="7.5" transform="rotate(-18 29 104)" fill="#ffffff" opacity="0.55"/>
+
+            <path d="M134 140 Q128 166 116 194" fill="none" stroke="#33261d" stroke-width="1.6"/>
+            <ellipse cx="134" cy="116" rx="18" ry="23" fill="url(#balloon-purple-3d)" stroke="#33261d" stroke-width="2.1"/>
+            <ellipse cx="127" cy="106" rx="3.8" ry="7" transform="rotate(-18 127 106)" fill="#ffffff" opacity="0.6"/>
+          </g>
+
+          <!-- OSITO CAFÉ 3D (Izquierda) -->
+          <g transform="translate(42, 108)">
+            <g filter="url(#sketchy-ink)">
+              <circle cx="20" cy="36" r="11.5" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <circle cx="20" cy="36" r="5.8" fill="url(#bear-muzzle-3d)"/>
+              <circle cx="66" cy="36" r="11.5" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <circle cx="66" cy="36" r="5.8" fill="url(#bear-muzzle-3d)"/>
+
+              <!-- Gorrito azul 3D -->
+              <polygon points="43,3 27,31 59,31" fill="url(#hat-blue-3d)" stroke="#33261d" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="43" cy="3" r="5" fill="url(#balloon-yellow-3d)" stroke="#33261d" stroke-width="1.8"/>
+              <circle cx="39" cy="19" r="2.5" fill="#ffd43b"/>
+              <circle cx="48" cy="24" r="2.5" fill="#ff6b6b"/>
+
+              <!-- Cuerpo -->
+              <ellipse cx="43" cy="102" rx="25" ry="27" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="43" cy="103" rx="14" ry="16" fill="url(#bear-muzzle-3d)"/>
+              <ellipse cx="18" cy="92" rx="9" ry="13" transform="rotate(-24 18 92)" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.1"/>
+
+              <!-- Cabeza peludita -->
+              <path d="M17 55 C15 41, 28 30, 43 30 C58 30, 71 41, 69 55 C71 59, 67 62, 69 65 C64 74, 54 78, 43 78 C32 78, 22 74, 17 65 C19 62, 15 59, 17 55 Z" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <path d="M40 33 L42 37 M46 33 L45 37" stroke="#6e3d10" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Hocico -->
+              <ellipse cx="43" cy="61" rx="13" ry="10" fill="url(#bear-muzzle-3d)" stroke="#33261d" stroke-width="1.8"/>
+              <ellipse cx="43" cy="56.5" rx="4.4" ry="3" fill="#33261d"/>
+              <ellipse cx="41.8" cy="55.6" rx="1.4" ry="0.9" fill="#ffffff" opacity="0.7"/>
+
+              <!-- Corneta de fiesta 3D -->
+              <polygon points="47,63 75,54 77,67" fill="url(#hat-yellow-3d)" stroke="#33261d" stroke-width="2"/>
+              <path d="M76 60 Q88 55 90 63 Q92 71 82 69" fill="none" stroke="#e85d1a" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+
+            <circle cx="33" cy="49" r="3" fill="#2b1e16"/>
+            <circle cx="32" cy="48" r="1.1" fill="#ffffff"/>
+            <circle cx="53" cy="49" r="3" fill="#2b1e16"/>
+            <circle cx="52" cy="48" r="1.1" fill="#ffffff"/>
+            <ellipse cx="26" cy="56" rx="4.2" ry="2.5" fill="#ff6b6b" opacity="0.55"/>
+            <ellipse cx="60" cy="56" rx="4.2" ry="2.5" fill="#ff6b6b" opacity="0.55"/>
+          </g>
+
+          <!-- JIRAFA AMARILLA 3D (Centro) -->
+          <g transform="translate(172, 86)">
+            <g filter="url(#sketchy-ink)">
+              <!-- Cuernos -->
+              <line x1="34" y1="24" x2="27" y2="9" stroke="#33261d" stroke-width="2.6"/>
+              <circle cx="27" cy="9" r="4.5" fill="url(#hat-orange-3d)" stroke="#33261d" stroke-width="1.8"/>
+              <line x1="56" y1="24" x2="63" y2="9" stroke="#33261d" stroke-width="2.6"/>
+              <circle cx="63" cy="9" r="4.5" fill="url(#hat-orange-3d)" stroke="#33261d" stroke-width="1.8"/>
+
+              <!-- Gorrito rayado -->
+              <polygon points="45,2 32,27 58,27" fill="url(#balloon-red-3d)" stroke="#33261d" stroke-width="2.1"/>
+              <line x1="36" y1="19" x2="54" y2="19" stroke="#ffd43b" stroke-width="3.2"/>
+
+              <!-- Orejas -->
+              <ellipse cx="21" cy="36" rx="10" ry="5.5" transform="rotate(-22 21 36)" fill="url(#giraffe-body-3d)" stroke="#33261d" stroke-width="2"/>
+              <ellipse cx="69" cy="36" rx="10" ry="5.5" transform="rotate(22 69 36)" fill="url(#giraffe-body-3d)" stroke="#33261d" stroke-width="2"/>
+
+              <!-- Cuello con sombreado cilíndrico -->
+              <rect x="33" y="56" width="24" height="98" rx="9" fill="url(#giraffe-body-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="40" cy="80" rx="4.5" ry="3.8" fill="#d95f02" opacity="0.85"/>
+              <ellipse cx="50" cy="102" rx="5" ry="4.2" fill="#d95f02" opacity="0.85"/>
+              <ellipse cx="39" cy="124" rx="4.2" ry="3.5" fill="#d95f02" opacity="0.85"/>
+
+              <!-- Cabeza -->
+              <ellipse cx="45" cy="44" rx="21" ry="22" fill="url(#giraffe-body-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="45" cy="53" rx="14" ry="10" fill="url(#bear-muzzle-3d)" stroke="#33261d" stroke-width="1.8"/>
+              <path d="M39 57 Q45 61 51 57" fill="none" stroke="#33261d" stroke-width="1.9" stroke-linecap="round"/>
+            </g>
+
+            <circle cx="37" cy="38" r="3.1" fill="#2b1e16"/>
+            <circle cx="36" cy="37" r="1.1" fill="#ffffff"/>
+            <circle cx="53" cy="38" r="3.1" fill="#2b1e16"/>
+            <circle cx="52" cy="37" r="1.1" fill="#ffffff"/>
+            <circle cx="40" cy="51" r="2.1" fill="#33261d"/>
+            <circle cx="50" cy="51" r="2.1" fill="#33261d"/>
+            <ellipse cx="31" cy="46" rx="4" ry="2.4" fill="#ff6b6b" opacity="0.5"/>
+            <ellipse cx="59" cy="46" rx="4" ry="2.4" fill="#ff6b6b" opacity="0.5"/>
+          </g>
+
+          <!-- Globos 3D derecha -->
+          <g filter="url(#sketchy-ink)">
+            <path d="M336 142 Q330 170 322 198" fill="none" stroke="#33261d" stroke-width="1.6"/>
+            <ellipse cx="336" cy="118" rx="18" ry="23" fill="url(#balloon-yellow-3d)" stroke="#33261d" stroke-width="2.1"/>
+            <ellipse cx="329" cy="108" rx="3.8" ry="7" transform="rotate(-18 329 108)" fill="#ffffff" opacity="0.72"/>
+
+            <path d="M400 140 Q392 168 382 198" fill="none" stroke="#33261d" stroke-width="1.6"/>
+            <ellipse cx="400" cy="114" rx="20" ry="25" fill="url(#balloon-red-3d)" stroke="#33261d" stroke-width="2.1"/>
+            <ellipse cx="392" cy="103" rx="4.5" ry="8" transform="rotate(-18 392 103)" fill="#ffffff" opacity="0.65"/>
+          </g>
+
+          <!-- ELEFANTE MORADO 3D (Derecha) -->
+          <g transform="translate(280, 118)">
+            <g filter="url(#sketchy-ink)">
+              <!-- Orejas con volumen e interior sombreado -->
+              <ellipse cx="21" cy="54" rx="17" ry="24" transform="rotate(-16 21 54)" fill="url(#elephant-skin-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="22" cy="54" rx="10" ry="15" transform="rotate(-16 22 54)" fill="url(#elephant-ear-inner)"/>
+              <ellipse cx="81" cy="54" rx="17" ry="24" transform="rotate(16 81 54)" fill="url(#elephant-skin-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <ellipse cx="80" cy="54" rx="10" ry="15" transform="rotate(16 80 54)" fill="url(#elephant-ear-inner)"/>
+
+              <!-- Gorrito amarillo 3D -->
+              <polygon points="51,2 36,29 66,29" fill="url(#hat-yellow-3d)" stroke="#33261d" stroke-width="2.1"/>
+              <circle cx="51" cy="2" r="4.8" fill="url(#hat-orange-3d)" stroke="#33261d" stroke-width="1.8"/>
+              <circle cx="47" cy="18" r="2.3" fill="#ae3ec9"/>
+              <circle cx="55" cy="23" r="2.3" fill="#2b8a3e"/>
+
+              <!-- Cuerpo -->
+              <ellipse cx="51" cy="96" rx="27" ry="25" fill="url(#elephant-skin-3d)" stroke="#33261d" stroke-width="2.2"/>
+              <!-- Cabeza -->
+              <circle cx="51" cy="52" r="25" fill="url(#elephant-skin-3d)" stroke="#33261d" stroke-width="2.2"/>
+
+              <!-- Trompa curva con volumen y pliegues -->
+              <path d="M46 56 Q43 78 27 75 Q20 74 23 66" fill="none" stroke="#33261d" stroke-width="10.5" stroke-linecap="round"/>
+              <path d="M46 56 Q43 78 27 75 Q20 74 23 66" fill="none" stroke="url(#elephant-skin-3d)" stroke-width="6.2" stroke-linecap="round"/>
+              <path d="M41 64 Q44 65 46 64 M37 70 Q40 72 42 70" fill="none" stroke="#48299e" stroke-width="1.4" stroke-linecap="round"/>
+            </g>
+
+            <circle cx="41" cy="47" r="3" fill="#2b1e16"/>
+            <circle cx="40" cy="46" r="1.1" fill="#ffffff"/>
+            <circle cx="61" cy="47" r="3" fill="#2b1e16"/>
+            <circle cx="60" cy="46" r="1.1" fill="#ffffff"/>
+            <ellipse cx="34" cy="54" rx="4.2" ry="2.5" fill="#ff8787" opacity="0.55"/>
+            <ellipse cx="68" cy="54" rx="4.2" ry="2.5" fill="#ff8787" opacity="0.55"/>
+          </g>
+        </g>
+
+        <!-- Borde inferior naranja que une la cabecera con la tarjeta -->
+        <rect x="0" y="268" width="445" height="8" fill="#e85d1a"/>
+      </g>
+
+      <!-- Contorno troquelado exterior -->
+      <use href="#diecut-shape" fill="none" stroke="#c5b496" stroke-width="2.5"/>
+    </svg>
+
+    <!-- Cuerpo interior con textura de cartulina y líneas clásicas -->
+    <article class="card-body-wrapper paper-surface">
+      <div class="card-inside">
+        <h2 class="invite-headline">🎈 ¡Te invito a mi cumpleaños! 🎈</h2>
+
+        <div class="ruled-field">
+          <span class="field-label">Para:</span>
+          <input
+            type="text"
+            id="guest-name-input"
+            class="guest-input"
+            placeholder="Escribe tu nombre aquí..."
+            maxlength="38"
+            aria-label="Nombre del invitado"
+          />
+        </div>
+
+        <div class="age-callout">
+          ¡Cumplo 23 años y quiero celebrarlos contigo!
+        </div>
+
+        <div class="two-col-row">
+          <div class="ruled-field">
+            <span class="field-label">Día:</span>
+            <span class="field-value">Jueves 3 de diciembre</span>
+          </div>
+          <div class="ruled-field">
+            <span class="field-label">Hora:</span>
+            <span class="field-value">18:00 hrs.</span>
+          </div>
+        </div>
+
+        <div class="ruled-field">
+          <span class="field-label">Lugar:</span>
+          <span class="field-value">
+           Lago villarrica 1261, San Antonio.
+            <a
+              class="map-mini-link"
+              href="https://maps.app.goo.gl/q6eZTpc2rRZJo58o6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Ver mapa</a>
+          </span>
+        </div>
+
+        <div class="cocavi-box">
+          <p>🌭 Habrá <strong> cocaví, bebidas y juguito</strong>.</p>
+          <p>🥤 <strong>¡Solo tienes que traer lo que quieras tomar!</strong></p>
+        </div>
+
+        <div class="no-faltes">¡NO FALTES!</div>
+
+        <!-- R.S.V.P. interactivo con osito texturizado -->
+        <div class="rsvp-section">
+          <div class="rsvp-top">
+            <svg viewBox="0 0 96 108" width="72" height="81" aria-hidden="true">
+              <g filter="url(#colored-pencil-tex)">
+                <g filter="url(#sketchy-ink)">
+                  <!-- Globo de corazón 3D -->
+                  <line x1="58" y1="42" x2="54" y2="68" stroke="#33261d" stroke-width="1.8"/>
+                  <path d="M58 24 C58 15, 44 15, 44 24 C44 33, 58 42, 58 42 C58 42, 72 33, 72 24 C72 15, 58 15, 58 24 Z" fill="url(#balloon-red-3d)" stroke="#33261d" stroke-width="2"/>
+                  <ellipse cx="51" cy="21" rx="2.5" ry="4" transform="rotate(-20 51 21)" fill="#ffffff" opacity="0.65"/>
+
+                  <!-- Osito con volumen -->
+                  <circle cx="24" cy="52" r="7.5" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2"/>
+                  <circle cx="50" cy="52" r="7.5" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2"/>
+                  <ellipse cx="37" cy="88" rx="15" ry="14" fill="url(#hat-blue-3d)" stroke="#33261d" stroke-width="2"/>
+                  <circle cx="37" cy="62" r="16" fill="url(#bear-fur-3d)" stroke="#33261d" stroke-width="2"/>
+                  <ellipse cx="37" cy="66" rx="7.5" ry="5.5" fill="url(#bear-muzzle-3d)" stroke="#33261d" stroke-width="1.5"/>
+                  <circle cx="37" cy="64" r="2.4" fill="#33261d"/>
+                </g>
+                <circle cx="31" cy="58" r="2.2" fill="#2b1e16"/>
+                <circle cx="30.3" cy="57.3" r="0.8" fill="#ffffff"/>
+                <circle cx="43" cy="58" r="2.2" fill="#2b1e16"/>
+                <circle cx="42.3" cy="57.3" r="0.8" fill="#ffffff"/>
+              </g>
+            </svg>
+
+            <div class="rsvp-text">
+              <div>🧸 Confirma tu asistencia al</div>
+              <div><strong>+56998913684</strong></div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-confirm-wa" class="btn-rsvp">
+            <span>¡Sí, voy a ir!</span> <span>🎉</span>
+          </button>
+
+          <div id="rsvp-feedback" class="rsvp-feedback" aria-live="polite"></div>
+
+          <div class="card-footer-actions">
+            <button type="button" id="btn-more-chaya" class="mini-btn">🎊 Tirar más chaya</button>
+            <button type="button" id="btn-close-card" class="mini-btn">✉️ Ver sobre</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    // 1. Personalización automática por URL (?para=Nombre)
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get("para");
+    const guestInput = document.getElementById("guest-name-input");
+    const envelopeGreeting = document.getElementById("envelope-greeting");
+
+    if (guestParam && guestParam.trim() !== "") {
+      const cleanName = guestParam.trim();
+      guestInput.value = cleanName;
+      envelopeGreeting.textContent = `¡Tienes una invitación!`;
+    }
+
+    // 2. Motor de chaya y serpentinas noventeras
+    const canvas = document.getElementById("chaya-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationId = null;
+
+    const colors90s = [
+      "#e85d1a",
+      "#ffd43b",
+      "#339af0",
+      "#ae3ec9",
+      "#2b8a3e",
+      "#e03131",
+      "#ff922b"
+    ];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnChaya(amount = 95) {
+      for (let i = 0; i < amount; i++) {
+        const isSerpentina = Math.random() < 0.25;
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.45,
+          size: isSerpentina ? 14 + Math.random() * 8 : 7 + Math.random() * 7,
+          color: colors90s[Math.floor(Math.random() * colors90s.length)],
+          speedY: 1.8 + Math.random() * 2.8,
+          speedX: (Math.random() - 0.5) * 2.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.12,
+          wobble: Math.random() * 10,
+          type: isSerpentina ? "serpentina" : (Math.random() < 0.5 ? "rect" : "tri")
+        });
+      }
+      if (!animationId) {
+        animateChaya();
+      }
+    }
+
+    function animateChaya() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.y += p.speedY;
+        p.wobble += 0.06;
+        p.x += p.speedX + Math.sin(p.wobble) * 0.9;
+        p.angle += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.color;
+
+        if (p.type === "rect") {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else if (p.type === "tri") {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size / 1.6);
+          ctx.lineTo(p.size / 1.6, p.size / 1.6);
+          ctx.lineTo(-p.size / 1.6, p.size / 1.6);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-p.size / 2, 0);
+          ctx.quadraticCurveTo(-p.size / 6, -6, 0, 0);
+          ctx.quadraticCurveTo(p.size / 6, 6, p.size / 2, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      particles = particles.filter((p) => p.y < canvas.height + 30);
+
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(animateChaya);
+      } else {
+        animationId = null;
+      }
+    }
+
+    // 3. Transición Sobre -> Tarjeta Abierta
+    const screenEnvelope = document.getElementById("screen-envelope");
+    const screenCard = document.getElementById("screen-card");
+
+    function openCard() {
+      screenEnvelope.classList.add("opening");
+      spawnChaya(120);
+      setTimeout(() => {
+        screenEnvelope.style.display = "none";
+        screenCard.classList.add("visible");
+      }, 360);
+    }
+
+    screenEnvelope.addEventListener("click", openCard);
+    screenEnvelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCard();
+      }
+    });
+
+    document.getElementById("btn-more-chaya").addEventListener("click", () => {
+      spawnChaya(95);
+    });
+
+    document.getElementById("btn-close-card").addEventListener("click", () => {
+      screenCard.classList.remove("visible");
+      screenEnvelope.style.display = "block";
+      requestAnimationFrame(() => {
+        screenEnvelope.classList.remove("opening");
+      });
+    });
+
+    // 4. Botón interactivo de confirmación por WhatsApp
+    const btnConfirmWa = document.getElementById("btn-confirm-wa");
+    const rsvpFeedback = document.getElementById("rsvp-feedback");
+    const phoneNumber = "56998913684";
+
+    btnConfirmWa.addEventListener("click", () => {
+      spawnChaya(130);
+      const name = guestInput.value.trim();
+      const intro = name ? `¡Holi 🎈` : "¡Hola! 🎈";
+      const message = `${intro} ¡Sí, voy a ir a tu cumple este sábado! 🌭🥤🎉`;
+
+      rsvpFeedback.textContent = "¡Qué bacán! Abriendo WhatsApp para confirmar...";
+      const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+      setTimeout(() => {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }, 450);
+    });
+  </script>
+</body>
+</html>
